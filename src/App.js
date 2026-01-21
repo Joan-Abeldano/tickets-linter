@@ -1,25 +1,27 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import Sidebar from './components/Sidebar';
+import Tutorial from './components/Tutorial';
+import CodeAuditTool from './components/CodeAuditTool';
+import Dashboard from './components/Dashboard';
 
-function App() {
+const App = () => {
+  const [activeTab, setActiveTab] = useState('tutorial');
+  
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="min-h-screen text-slate-900 font-sans">
+    <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
+    
+    <main className="main-content">
+    {activeTab === 'tutorial' && <Tutorial />}
+    {activeTab === 'auditoria' && <CodeAuditTool />}
+    {activeTab === 'dashboard' && <Dashboard />}
+    </main>
+    
+    <footer className="md:ml-64 p-6 text-center text-slate-400 text-sm">
+    Unidad 5: Mantenimiento - Ingeniería de Sistemas &copy; {new Date().getFullYear()}
+    </footer>
     </div>
   );
-}
+};
 
 export default App;
